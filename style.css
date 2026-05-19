@@ -1,0 +1,153 @@
+body {
+    background-color: #565656;
+    color: #e6e26f;
+    font-family: sans-serif;
+    padding: 20px;
+  }
+  
+  .logo-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+  
+  .logo-container img {
+    width: 80px;
+    height: auto;
+  }
+  
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .header img {
+    width: 40px;
+  }
+  
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 40px 0;
+    color: white;
+    text-align: center;
+  }
+  
+  .user {
+    text-align: center;
+    color: white;
+  }
+  
+  .user img {
+    width: 60px;
+    border-radius: 50%;
+    background: #e6e26f;
+    padding: 10px;
+  }
+  
+  .book-section {
+    margin-top: 30px;
+  }
+  
+  .book-section h3 {
+    color: #e6e26f;
+    margin-bottom: 10px;
+  }
+  
+  .books-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    max-width: 100%;
+    position: relative;
+  }
+  
+  .books {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.5s ease;
+    width: max-content;
+  }
+  
+  .book {
+    min-width: 150px;
+    background: #333;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  
+  .book img {
+    width: 100%;
+    border-radius: 8px;
+  }
+  
+  .book button {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background: #e6e26f;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .book-card {
+    background-color: #333; /* ✅ أضفت هذا */
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5); /* ظل خفيف للكتب */
+    border: 1px solid #e6e26f; /* خط أصفر حول الكتب */
+  }
+  
+  .book-card img {
+    width: 100%;
+    border-radius: 8px;
+  }
+  
+  .arrow-button {
+    background: none;
+    border: 2px solid #e6e26f;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    color: #e6e26f;
+    cursor: pointer;
+  }
+  
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #555;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid #888;
+    z-index: 999;
+  }
+  
+  .nav-item {
+    text-align: center;
+    text-decoration: none;
+    color: #ffeb3b;
+    font-family: sans-serif;
+    font-size: 14px;
+  }
+  
+  .nav-item img {
+    width: 24px;
+    height: 24px;
+    display: block;
+    margin: 0 auto 4px;
+  }
+  
+  .bottom-nav a {
+    color: #ffff00 !important;
+  }
+  

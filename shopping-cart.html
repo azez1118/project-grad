@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .cart-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .cart-item img {
+            width: 150px;
+            height: auto;
+        }
+        .item-details {
+            flex-grow: 1;
+        }
+        .checkout-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .checkout-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-container">
+        <h1>Your Shopping Cart</h1>
+        <div id="cart-items">
+            <!-- Selected book will appear here -->
+        </div>
+        <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+    </div>
+
+    <script>
+        // Retrieve the selected book from localStorage
+        const selectedBook = JSON.parse(localStorage.getItem('selectedBook'));
+        
+        // Display the selected book
+        if (selectedBook) {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = `
+                <div class="cart-item">
+                    <img src="${selectedBook.image}" alt="${selectedBook.title}">
+                    <div class="item-details">
+                        <h2>${selectedBook.title}</h2>
+                        <p>Author: ${selectedBook.author}</p>
+                        <p>Price: <strong>${selectedBook.price}</strong></p>
+                        <label for="quantity">Quantity:</label>
+                        <input type="number" id="quantity" name="quantity" min="1" value="1">
+                    </div>
+                </div>
+            `;
+        } else {
+            document.getElementById('cart-items').innerHTML = '<p>No items in your cart yet.</p>';
+        }
+
+        function proceedToCheckout() {
+            // Here you would typically redirect to a checkout page
+            alert('Proceeding to checkout!');
+            // window.location.href = 'checkout.html';
+        }
+    </script>
+    <footer class="bottom-nav">
+        <a href="2ndPage.html" class="nav-icon">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="store.html" class="nav-icon">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Book Store</span>
+        </a>
+        <a href="Page4.html" class="nav-icon">
+          <i class="fas fa-book"></i>
+          <span>Library</span>
+        </a>
+        <a href="LastPage.html" class="nav-icon">
+          <i class="fas fa-search"></i>
+          <span>Search</span>
+        </a>
+      </footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Bookstore</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+        }
+        #search-bar {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .book-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .book-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            width: 200px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .book-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .book-card img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Our Bookstore</h1>
+    
+    <div class="search-container">
+        <input type="text" id="search-bar" placeholder="Search for books...">
+        <button onclick="searchBooks()">Search</button>
+    </div>
+    
+    <div class="book-container" id="book-list">
+        <!-- Books will be displayed here -->
+    </div>
+
+    <script>
+        // Sample book data
+        const books = [
+            { id: 1, title: "The Great Gatsby", author: "F. Scott Fitzgerald", price: "$10.99", image: "https://via.placeholder.com/150" },
+            { id: 2, title: "To Kill a Mockingbird", author: "Harper Lee", price: "$9.99", image: "https://via.placeholder.com/150" },
+            { id: 3, title: "1984", author: "George Orwell", price: "$8.99", image: "https://via.placeholder.com/150" },
+            { id: 4, title: "Pride and Prejudice", author: "Jane Austen", price: "$7.99", image: "https://via.placeholder.com/150" }
+        ];
+
+        // Function to handle book selection
+        function selectBook(bookId) {
+            // Find the selected book
+            const selectedBook = books.find(book => book.id === bookId);
+            
+            // Store the selected book in localStorage
+            localStorage.setItem('selectedBook', JSON.stringify(selectedBook));
+            
+            // Redirect to shopping cart page
+            window.location.href = 'shopping-cart.html';
+        }
+
+        // Display all books
+        function displayBooks(bookArray) {
+            const bookList = document.getElementById('book-list');
+            bookList.innerHTML = '';
+            
+            bookArray.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <img src="${book.image}" alt="${book.title}">
+                    <h3>${book.title}</h3>
+                    <p>${book.author}</p>
+                    <p><strong>${book.price}</strong></p>
+                `;
+                // Add click event to each book card
+                bookCard.onclick = () => selectBook(book.id);
+                bookList.appendChild(bookCard);
+            });
+        }
+
+        // Search function
+        function searchBooks() {
+            const searchTerm = document.getElementById('search-bar').value.toLowerCase();
+            const filteredBooks = books.filter(book => 
+                book.title.toLowerCase().includes(searchTerm) || 
+                book.author.toLowerCase().includes(searchTerm)
+            );
+            displayBooks(filteredBooks);
+        }
+
+        // Initialize page
+        displayBooks(books);
+    </script>
+    <footer class="bottom-nav">
+        <a href="2ndPage.html" class="nav-icon">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+       
+        <a href="Page4.html" class="nav-icon">
+          <i class="fas fa-book"></i>
+          <span>Library</span>
+        </a>
+        <a href="LastPage.html" class="nav-icon">
+          <i class="fas fa-search"></i>
+          <span>Search</span>
+        </a>
+      </footer>
+</body>
+</html>
